@@ -200,6 +200,7 @@ model ChargeRealizationPayment {
 enum ChargeRealizationType {
   FinalRealization: "final_realization",
   PartialInvoice: "partial_invoice",
+  Outstanding: "outstanding",
 }
 
 /**

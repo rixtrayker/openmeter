@@ -1001,11 +1001,12 @@ type ChargeRealizationType string
 const (
 	ChargeRealizationTypeFinalRealization ChargeRealizationType = "final_realization"
 	ChargeRealizationTypePartialInvoice   ChargeRealizationType = "partial_invoice"
+	ChargeRealizationTypeOutstanding      ChargeRealizationType = "outstanding"
 )
 
 func (value ChargeRealizationType) Valid() bool {
 	switch value {
-	case ChargeRealizationTypeFinalRealization, ChargeRealizationTypePartialInvoice:
+	case ChargeRealizationTypeFinalRealization, ChargeRealizationTypePartialInvoice, ChargeRealizationTypeOutstanding:
 		return true
 	default:
 		return false

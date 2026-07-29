@@ -4459,7 +4459,7 @@ export interface ChargeRealization {
   /** The reference of the invoice related to the realization. */
   invoice?: ChargeRealizationInvoiceReference
   /** The type of the realization run. */
-  type: 'final_realization' | 'partial_invoice'
+  type: 'final_realization' | 'partial_invoice' | 'outstanding'
   /** The service period covered by this realization run. */
   servicePeriod: ClosedPeriod
   /** The metered usage quantity this realization run accounts for. */
@@ -4493,7 +4493,7 @@ export interface ChargeRealization {
  */
 export interface ChargeOutstanding {
   /** The type the outstanding projection would have if realized now. */
-  type: 'final_realization' | 'partial_invoice'
+  type: 'final_realization' | 'partial_invoice' | 'outstanding'
   /** Financial totals for the outstanding projection, excluding credit allocations. */
   totals: Totals
   /** The detailed (rated) lines of the outstanding projection. */

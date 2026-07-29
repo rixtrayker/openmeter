@@ -683,7 +683,7 @@ export const chargeRealizationInvoiceReference = z
   )
 
 export const chargeRealizationType = z
-  .enum(['final_realization', 'partial_invoice'])
+  .enum(['final_realization', 'partial_invoice', 'outstanding'])
 
   .describe(
     'Type of a charge realization run. Values: - `final_realization`: The run is the final realization of the charge for its service period; no further runs are expected to correct it. - `partial_invoice`: The run only realizes part of the charge, because the remainder is not yet due to be invoiced. - `invalid_due_to_unsupported_credit_note`: The run was invalidated by a credit note that OpenMeter cannot represent as a realization correction.',
@@ -7802,7 +7802,7 @@ export const chargeRealizationInvoiceReferenceWire = z
   )
 
 export const chargeRealizationTypeWire = z
-  .enum(['final_realization', 'partial_invoice'])
+  .enum(['final_realization', 'partial_invoice', 'outstanding'])
 
   .describe(
     'Type of a charge realization run. Values: - `final_realization`: The run is the final realization of the charge for its service period; no further runs are expected to correct it. - `partial_invoice`: The run only realizes part of the charge, because the remainder is not yet due to be invoiced. - `invalid_due_to_unsupported_credit_note`: The run was invalidated by a credit note that OpenMeter cannot represent as a realization correction.',

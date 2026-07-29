@@ -5505,6 +5505,7 @@ components:
       enum:
         - final_realization
         - partial_invoice
+        - outstanding
       description: |-
         Type of a charge realization run.
 

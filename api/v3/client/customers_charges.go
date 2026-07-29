@@ -42,6 +42,9 @@ type ChargeFilter struct {
 	// See `service_period_from` for how to express a service-period overlap query
 	// using both fields together.
 	ServicePeriodTo *DateTimeFilter
+	// Hide future spend charges. If set to true, only charges that have been realized
+	// (i.e. have an associated invoice) will be returned.
+	HideFutureSpend *BooleanFilter
 }
 
 type ChargeListParams struct {
@@ -64,6 +67,7 @@ func (p ChargeListParams) values() url.Values {
 		addStringExactFilter(q, "filter[feature_key]", p.Filter.FeatureKey)
 		addDateTimeFilter(q, "filter[service_period_from]", p.Filter.ServicePeriodFrom)
 		addDateTimeFilter(q, "filter[service_period_to]", p.Filter.ServicePeriodTo)
+		addBooleanFilter(q, "filter[hide_future_spend]", p.Filter.HideFutureSpend)
 	}
 
 	for _, value := range p.Expand {

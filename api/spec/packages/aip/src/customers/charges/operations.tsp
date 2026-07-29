@@ -59,6 +59,12 @@ model ListCustomerChargesParamsFilter {
    * using both fields together.
    */
   service_period_to?: Common.DateTimeFieldFilter;
+
+  /**
+   * Hide future spend charges. If set to true, only charges that have been realized
+   * (i.e. have an associated invoice) will be returned.
+   */
+  hide_future_spend?: Common.BooleanFieldFilter;
 }
 
 namespace Charges {

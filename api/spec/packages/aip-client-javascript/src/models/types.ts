@@ -2896,6 +2896,11 @@ export interface ListChargesParamsFilter {
    * using both fields together.
    */
   servicePeriodTo?: DateTimeFieldFilter
+  /**
+   * Hide future spend charges. If set to true, only charges that have been realized
+   * (i.e. have an associated invoice) will be returned.
+   */
+  hideFutureSpend?: BooleanFieldFilter
 }
 
 /** Filter options for listing invoices. */
@@ -2924,7 +2929,7 @@ export interface ResourceFilters {
 
 /** Field filters with all supported types. */
 export interface FieldFilters {
-  boolean?: boolean | { eq: boolean }
+  boolean?: BooleanFieldFilter
   numeric?:
     | number
     | {
@@ -5721,6 +5726,9 @@ export type MeterQueryGranularity = 'PT1M' | 'PT1H' | 'P1D' | 'P1M'
  */
 export type StringFieldFilterExact =
   string | { eq?: string; oeq?: string[]; neq?: string }
+
+/** Filter by a boolean value (true/false). */
+export type BooleanFieldFilter = boolean | { eq: boolean }
 
 /** The payment term of a flat price. */
 export type PricePaymentTerm = 'in_advance' | 'in_arrears'

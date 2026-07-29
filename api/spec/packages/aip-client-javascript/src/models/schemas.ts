@@ -585,6 +585,17 @@ export const creditTransactionType = z
     'The type of the credit transaction. - `funded`: Credit granted and available for consumption. - `consumed`: Credit consumed by usage or fees. - `expired`: Credit removed because it expired before being used. - `voided`: Credit removed because the grant was voided before being used.',
   )
 
+export const booleanFieldFilter = z
+  .union([
+    z.boolean(),
+    z.object({
+      eq: z
+        .boolean()
+        .describe('Value strictly equals the given boolean value.'),
+    }),
+  ])
+  .describe('Filter by a boolean value (true/false).')
+
 export const chargesExpand = z
   .enum([
     'real_time_usage',
@@ -1339,17 +1350,6 @@ export const publicLabels = z
   .describe(
     'Public labels store information about an entity that can be used for filtering a list of objects.',
   )
-
-export const booleanFieldFilter = z
-  .union([
-    z.boolean(),
-    z.object({
-      eq: z
-        .boolean()
-        .describe('Value strictly equals the given boolean value.'),
-    }),
-  ])
-  .describe('Filter by a boolean value (true/false).')
 
 export const numericFieldFilter = z
   .union([
@@ -3740,6 +3740,7 @@ export const listChargesParamsFilter = z
     featureKey: stringFieldFilterExact.optional(),
     servicePeriodFrom: dateTimeFieldFilter.optional(),
     servicePeriodTo: dateTimeFieldFilter.optional(),
+    hideFutureSpend: booleanFieldFilter.optional(),
   })
   .describe('Filter options for listing charges.')
 
@@ -7703,6 +7704,17 @@ export const creditTransactionTypeWire = z
     'The type of the credit transaction. - `funded`: Credit granted and available for consumption. - `consumed`: Credit consumed by usage or fees. - `expired`: Credit removed because it expired before being used. - `voided`: Credit removed because the grant was voided before being used.',
   )
 
+export const booleanFieldFilterWire = z
+  .union([
+    z.boolean(),
+    z.strictObject({
+      eq: z
+        .boolean()
+        .describe('Value strictly equals the given boolean value.'),
+    }),
+  ])
+  .describe('Filter by a boolean value (true/false).')
+
 export const chargesExpandWire = z
   .enum([
     'real_time_usage',
@@ -8451,17 +8463,6 @@ export const publicLabelsWire = z
   .describe(
     'Public labels store information about an entity that can be used for filtering a list of objects.',
   )
-
-export const booleanFieldFilterWire = z
-  .union([
-    z.boolean(),
-    z.strictObject({
-      eq: z
-        .boolean()
-        .describe('Value strictly equals the given boolean value.'),
-    }),
-  ])
-  .describe('Filter by a boolean value (true/false).')
 
 export const numericFieldFilterWire = z
   .union([
@@ -10834,6 +10835,7 @@ export const listChargesParamsFilterWire = z
     feature_key: stringFieldFilterExactWire.optional(),
     service_period_from: dateTimeFieldFilterWire.optional(),
     service_period_to: dateTimeFieldFilterWire.optional(),
+    hide_future_spend: booleanFieldFilterWire.optional(),
   })
   .describe('Filter options for listing charges.')
 

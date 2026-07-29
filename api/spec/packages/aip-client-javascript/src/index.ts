@@ -352,6 +352,7 @@ export type {
   MeterAggregation,
   MeterQueryGranularity,
   StringFieldFilterExact,
+  BooleanFieldFilter,
   PricePaymentTerm,
   BillingCurrencyCode,
   CreateCurrencyCode,

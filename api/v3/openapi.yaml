@@ -9624,6 +9624,22 @@ components:
       additionalProperties: false
       description: Tax settings for a billing workflow.
       title: Workflow tax settings
+    BooleanFieldFilter:
+      anyOf:
+        - type: boolean
+        - type: object
+          properties:
+            eq:
+              type: boolean
+              description: Value strictly equals the given boolean value.
+          required:
+            - eq
+          additionalProperties: false
+      description: Filter by a boolean value (true/false).
+      title: Boolean Field Filter
+      x-go-type-import:
+        path: github.com/openmeterio/openmeter/api/v3/filters
+      x-go-type: filters.FilterBoolean
     ChargePagePaginatedResponse:
       type: object
       required:
@@ -11466,6 +11482,12 @@ components:
 
             See `service_period_from` for how to express a service-period overlap query
             using both fields together.
+        hide_future_spend:
+          allOf:
+            - $ref: '#/components/schemas/BooleanFieldFilter'
+          description: |-
+            Hide future spend charges. If set to true, only charges that have been realized
+            (i.e. have an associated invoice) will be returned.
       additionalProperties: false
       description: Filter options for listing charges.
     ListCostBasesParamsFilter:

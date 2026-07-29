@@ -1878,23 +1878,6 @@ export interface GetCreditBalanceParamsFilter {
   featureKey?: StringFieldFilter
 }
 
-/** Filter options for listing charges. */
-export interface ListChargesParamsFilter {
-  /**
-   * Filter charges by status.
-   *
-   * Supported statuses are:
-   *
-   * - `created`
-   * - `active`
-   * - `final`
-   * - `deleted`
-   *
-   * If omitted, all statuses are returned except for `deleted`.
-   */
-  status?: StringFieldFilterExact
-}
-
 /** Filter options for listing plans. */
 export interface ListPlansParamsFilter {
   key?: StringFieldFilter
@@ -2876,6 +2859,43 @@ export interface ListEventsParamsFilter {
   ingestedAt?: DateTimeFieldFilter
   /** Filter events by the time the event was stored. */
   storedAt?: DateTimeFieldFilter
+}
+
+/** Filter options for listing charges. */
+export interface ListChargesParamsFilter {
+  /**
+   * Filter charges by status.
+   *
+   * Supported statuses are:
+   *
+   * - `created`
+   * - `active`
+   * - `final`
+   * - `deleted`
+   *
+   * If omitted, all statuses are returned except for `deleted`.
+   */
+  status?: StringFieldFilterExact
+  /** Filter charges by the ID of their associated feature. */
+  featureId?: UlidFieldFilter
+  /** Filter charges by the key of their associated feature. */
+  featureKey?: StringFieldFilterExact
+  /**
+   * Filter charges by the start of their service period.
+   *
+   * Combine with `service_period_to` to match charges whose service period overlaps
+   * a given window: `filter[service_period_to][gt]=<from>` together with
+   * `filter[service_period_from][lt]=<to>` returns charges whose service period
+   * intersects `[from, to)`.
+   */
+  servicePeriodFrom?: DateTimeFieldFilter
+  /**
+   * Filter charges by the end of their service period.
+   *
+   * See `service_period_from` for how to express a service-period overlap query
+   * using both fields together.
+   */
+  servicePeriodTo?: DateTimeFieldFilter
 }
 
 /** Filter options for listing invoices. */

@@ -202,6 +202,13 @@ export interface ListCustomerChargesQuery {
    *
    * To filter charges by status add the following query param:
    * `filter[status][oeq]=created,active`
+   *
+   * To filter charges by feature, use `filter[feature_id][oeq]=<id>,<id>` or
+   * `filter[feature_key][oeq]=<key>,<key>`.
+   *
+   * To filter charges whose service period overlaps a window `[from, to)`, combine
+   * `filter[service_period_to][gt]=<from>` with
+   * `filter[service_period_from][lt]=<to>`.
    */
   filter?: ListChargesParamsFilter
   /**

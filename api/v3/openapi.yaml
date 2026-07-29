@@ -1367,6 +1367,13 @@ paths:
 
             To filter charges by status add the following query param:
             `filter[status][oeq]=created,active`
+
+            To filter charges by feature, use `filter[feature_id][oeq]=<id>,<id>` or
+            `filter[feature_key][oeq]=<key>,<key>`.
+
+            To filter charges whose service period overlaps a window `[from, to)`, combine
+            `filter[service_period_to][gt]=<from>` with
+            `filter[service_period_from][lt]=<to>`.
           schema:
             $ref: '#/components/schemas/ListChargesParamsFilter'
           style: deepObject
@@ -11433,6 +11440,32 @@ components:
             - `deleted`
 
             If omitted, all statuses are returned except for `deleted`.
+        feature_id:
+          allOf:
+            - $ref: '#/components/schemas/ULIDFieldFilter'
+          description: Filter charges by the ID of their associated feature.
+        feature_key:
+          allOf:
+            - $ref: '#/components/schemas/StringFieldFilterExact'
+          description: Filter charges by the key of their associated feature.
+        service_period_from:
+          allOf:
+            - $ref: '#/components/schemas/DateTimeFieldFilter'
+          description: |-
+            Filter charges by the start of their service period.
+
+            Combine with `service_period_to` to match charges whose service period overlaps
+            a given window: `filter[service_period_to][gt]=<from>` together with
+            `filter[service_period_from][lt]=<to>` returns charges whose service period
+            intersects `[from, to)`.
+        service_period_to:
+          allOf:
+            - $ref: '#/components/schemas/DateTimeFieldFilter'
+          description: |-
+            Filter charges by the end of their service period.
+
+            See `service_period_from` for how to express a service-period overlap query
+            using both fields together.
       additionalProperties: false
       description: Filter options for listing charges.
     ListCostBasesParamsFilter:

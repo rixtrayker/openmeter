@@ -2866,12 +2866,6 @@ export const getCreditBalanceParamsFilter = z
   })
   .describe('Filter options for getting a credit balance.')
 
-export const listChargesParamsFilter = z
-  .object({
-    status: stringFieldFilterExact.optional(),
-  })
-  .describe('Filter options for listing charges.')
-
 export const listPlansParamsFilter = z
   .object({
     key: stringFieldFilter.optional(),
@@ -3738,6 +3732,16 @@ export const listEventsParamsFilter = z
     storedAt: dateTimeFieldFilter.optional(),
   })
   .describe('Filter options for listing ingested events.')
+
+export const listChargesParamsFilter = z
+  .object({
+    status: stringFieldFilterExact.optional(),
+    featureId: ulidFieldFilter.optional(),
+    featureKey: stringFieldFilterExact.optional(),
+    servicePeriodFrom: dateTimeFieldFilter.optional(),
+    servicePeriodTo: dateTimeFieldFilter.optional(),
+  })
+  .describe('Filter options for listing charges.')
 
 export const listInvoicesParamsFilter = z
   .object({
@@ -9964,12 +9968,6 @@ export const getCreditBalanceParamsFilterWire = z
   })
   .describe('Filter options for getting a credit balance.')
 
-export const listChargesParamsFilterWire = z
-  .strictObject({
-    status: stringFieldFilterExactWire.optional(),
-  })
-  .describe('Filter options for listing charges.')
-
 export const listPlansParamsFilterWire = z
   .strictObject({
     key: stringFieldFilterWire.optional(),
@@ -10828,6 +10826,16 @@ export const listEventsParamsFilterWire = z
     stored_at: dateTimeFieldFilterWire.optional(),
   })
   .describe('Filter options for listing ingested events.')
+
+export const listChargesParamsFilterWire = z
+  .strictObject({
+    status: stringFieldFilterExactWire.optional(),
+    feature_id: ulidFieldFilterWire.optional(),
+    feature_key: stringFieldFilterExactWire.optional(),
+    service_period_from: dateTimeFieldFilterWire.optional(),
+    service_period_to: dateTimeFieldFilterWire.optional(),
+  })
+  .describe('Filter options for listing charges.')
 
 export const listInvoicesParamsFilterWire = z
   .strictObject({

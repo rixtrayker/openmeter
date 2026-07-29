@@ -209,9 +209,24 @@ export interface ListCustomerChargesQuery {
    *
    * Supported values are:
    *
-   * - `real_time_usage`: Expand the charge's real-time usage.
+   * - `real_time_usage`: Expand the charge's real-time usage, its `usage` field, and
+   * its `outstanding` (not-yet-booked) projection.
+   * - `customer`: Expand the charge's `customer.name`.
+   * - `feature`: Expand the charge's `feature.id` and `feature.name`.
+   * - `subscription`: Expand the charge's `subscription.name`.
+   * - `invoice`: Expand each realization's `invoice_number`.
+   * - `realization_totals`: Expand each realization run's `totals`.
+   * - `realization_details`: Expand each realization run's `detailed_lines`.
    */
-  expand?: 'real_time_usage'[]
+  expand?: (
+    | 'real_time_usage'
+    | 'customer'
+    | 'feature'
+    | 'subscription'
+    | 'invoice'
+    | 'realization_totals'
+    | 'realization_details'
+  )[]
 }
 
 export type ListCustomerChargesRequest = AcceptDateStrings<
